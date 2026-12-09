@@ -1,6 +1,6 @@
 # ligma
 
-Ściągawka MM2 i MM3 jako strona pomocy w RStudio.
+MM2 and MM3 notes as an RStudio help page.
 
 ```r
 install.packages("remotes")

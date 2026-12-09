@@ -1,10 +1,10 @@
 Package: ligma
 Type: Package
-Title: Sciagawka MM2 i MM3 w panelu pomocy RStudio (?ligma)
+Title: Ligma: MM2 and MM3 Notes in the RStudio Help Pane
 Version: 0.1.0
 Authors@R: person("Michal", "Piaskowski", role = c("aut", "cre"), email = "waragundka@users.noreply.github.com")
-Description: Sciagawka na kolokwium z MM2 i MM3 jako strony pomocy R:
-    testy parametryczne, obszary odrzucenia, p-value, interpretacja,
-    rozklad normalny 2D, przesuniety rozklad gamma i kopula Gaussa.
+Description: MM2 and MM3 exam notes as an R help page:
+    parametric tests, rejection regions, p-values, interpretation,
+    bivariate normal, shifted gamma and Gaussian copula.
 License: CC0
 Encoding: UTF-8
