@@ -1,6 +1,6 @@
-Package: sciaga
+Package: ligma
 Type: Package
-Title: Sciagawka MM2 i MM3 w panelu pomocy RStudio
+Title: Sciagawka MM2 i MM3 w panelu pomocy RStudio (?ligma)
 Version: 0.1.0
 Authors@R: person("Michal", "Piaskowski", role = c("aut", "cre"), email = "waragundka@users.noreply.github.com")
 Description: Sciagawka na kolokwium z MM2 i MM3 jako strony pomocy R:
