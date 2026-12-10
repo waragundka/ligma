@@ -45,7 +45,7 @@ library(MASS)
 library(TeachingDemos)
 library(mvnormtest)}
 }
-\section{1. MM3: 6 parametric tests (formulas and R functions)}{
+\section{1. MM3: 7 parametric tests (formulas and R functions)}{
 
 \subsection{1. Mean (known sigma)}{
 Assumption: \eqn{X \sim N(\mu, \sigma)}{X ~ N(mu, sigma)}.
@@ -115,6 +115,17 @@ R:
 \preformatted{library(mvnormtest)
 mshapiro.test(t(data))
 cor.test(data[,1], data[,2], alternative = ...)}
+}
+\subsection{7. Two means (known sigma1, sigma2)}{
+\eqn{H_0: m_1 = m_2}{H0: m1 = m2}.
+
+Assumption: \eqn{X_1 \sim N(m_1, \sigma_1)}{X1 ~ N(m1, sigma1)}; \eqn{X_2 \sim N(m_2, \sigma_2)}{X2 ~ N(m2, sigma2)}, known \eqn{\sigma_1, \sigma_2}{sigma1, sigma2}.
+
+\deqn{Z = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}}{Z = (X1bar - X2bar) / sqrt(sigma1^2 / n1 + sigma2^2 / n2)}
+
+Distribution: \eqn{N(0,1)}{N(0,1)}.
+
+R: no built-in function (compute by hand in R).
 }
 }
 
