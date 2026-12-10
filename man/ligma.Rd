@@ -230,3 +230,199 @@ hist(x1); hist(x2); plot(x1, x2)}
     the current \code{alfa} in the console (especially for 0.01 and 0.1).
 }
 }
+
+\section{6. Worked examples by task type}{
+
+\subsection{Packages (start of the script)}{
+\preformatted{library(MASS)
+library(TeachingDemos)
+library(mvnormtest)}
+}
+
+\subsection{1. One mean, known SD / large sample (Z-test, e.g. E1)}{
+\preformatted{# Assumptions: X:N(m, std) [or n > 30]
+# H0: mean = 12
+# H1: mean =/= 12
+# Rejection region: (-inf; -2.576) u (2.576; inf)
+alfa <- 0.01
+m_t <- 12
+m_p <- 11
+n <- 100
+stdev <- 0.5
+
+qnorm(1 - alfa/2)
+Z <- ((m_p - m_t) / stdev) * sqrt(n)
+Z
+p_value <- 2 * (1 - pnorm(abs(Z)))
+p_value}
+}
+
+\subsection{2. One mean, small sample, unknown SD (t-test, e.g. E17)}{
+\preformatted{# Assumptions: X:N(m, std)
+# H0: mean = 490
+# H1: mean > 490
+# Rejection region: (qt(1 - alfa, n - 1); inf)
+data <- dataE17
+n <- length(data)
+alfa <- 0.05
+m_t <- 490
+m_p <- mean(data)
+s <- sd(data)
+
+qt(1 - alfa, n - 1)
+t_stat <- ((m_p - m_t) / s) * sqrt(n)
+t_stat
+p_value <- 1 - pt(t_stat, n - 1)
+p_value
+
+# c)
+shapiro.test(data)
+t.test(data, alternative = "greater", mu = 490)}
+}
+
+\subsection{3. One proportion / fraction (Z-test, e.g. E7)}{
+\preformatted{# Assumptions: n > 100
+# H0: p = 0.1
+# H1: p =/= 0.1
+# Rejection region: (-inf; -1.96) u (1.96; inf)
+alfa <- 0.05
+n <- 1000
+m <- 110
+p0 <- 0.1
+q0 <- 1 - p0
+
+qnorm(1 - alfa/2)
+Z <- ((m / n) - p0) / sqrt((p0 * q0) / n)
+Z
+p_value <- 2 * (1 - pnorm(abs(Z)))
+p_value
+
+# c)
+prop.test(110, 1000, p = 0.1, alternative = "two.sided", conf.level = 0.95)}
+}
+
+\subsection{4. Variance / standard deviation (chi-squared, e.g. E5)}{
+\preformatted{# Assumptions: X:N(m, std)
+# H0: var = var0
+# H1: var > var0
+# Rejection region: (23.685; inf)
+data <- dataE5
+n <- length(data)
+alfa <- 0.05
+var0 <- 0.06^2
+s2 <- var(data)
+
+qchisq(1 - alfa, n - 1)
+X2 <- ((n - 1) * s2) / var0
+X2
+p_value <- 1 - pchisq(X2, n - 1)
+p_value
+
+# c)
+shapiro.test(data)
+sigma.test(data, sigma = 0.06, alternative = "greater")}
+}
+
+\subsection{5. Significance of correlation (t-test, e.g. E8)}{
+\preformatted{# Assumptions: bivariate normality of X and Y
+# H0: r = 0
+# H1: r =/= 0
+# Rejection region: (-inf; -2.878) u (2.878; inf)
+data <- dataE8
+n <- nrow(data)
+alfa <- 0.01
+
+qt(1 - alfa/2, n - 2)
+r <- cor(data[,1], data[,2])
+t_stat <- (r / sqrt(1 - r^2)) * sqrt(n - 2)
+t_stat
+p_value <- 2 * (1 - pt(abs(t_stat), n - 2))
+p_value
+
+# c)
+mshapiro.test(t(data))
+cor.test(data[,1], data[,2], alternative = "two.sided")}
+}
+
+\subsection{6. Two means (Z-test / t-test)}{
+\preformatted{# Assumptions: normality of X1, X2 + equal/unequal variances (or n1 > 30, n2 > 30)
+# H0: mean1 = mean2
+# H1: mean1 =/= mean2
+alfa <- 0.05
+n1 <- length(x1)
+n2 <- length(x2)
+m1 <- mean(x1)
+m2 <- mean(x2)
+
+# Variant A: large samples (n1 > 30, n2 > 30)
+S2_1 <- var(x1) * (n1 - 1) / n1
+S2_2 <- var(x2) * (n2 - 1) / n2
+qnorm(1 - alfa/2)
+Z <- (m1 - m2) / sqrt(S2_1/n1 + S2_2/n2)
+p_value <- 2 * (1 - pnorm(abs(Z)))
+
+# Variant B: small samples + equal variances
+qt(1 - alfa/2, n1 + n2 - 2)
+s2_p <- ((n1 - 1) * var(x1) + (n2 - 1) * var(x2)) / (n1 + n2 - 2)
+t_stat <- (m1 - m2) / sqrt(s2_p * (1/n1 + 1/n2))
+p_value <- 2 * (1 - pt(abs(t_stat), n1 + n2 - 2))
+
+# c)
+shapiro.test(x1)
+shapiro.test(x2)
+var.test(x1, x2, alternative = "two.sided")
+t.test(x1, x2, alternative = "two.sided", var.equal = TRUE)  # or FALSE}
+}
+
+\subsection{7. MM2: Bivariate normal (EX2)}{
+\preformatted{set.seed(111)
+mu <- c(100, 50)
+covmat <- cbind(c(1, 1.5), c(1.5, 9))
+data <- mvrnorm(500, mu, covmat)
+
+hist(data[,1], main = "Marginal distribution of X", xlab = "X")
+hist(data[,2], main = "Marginal distribution of Y", xlab = "Y")
+plot(data, main = "Scatterplot", xlab = "X", ylab = "Y")}
+}
+
+\subsection{8. MM2: Shifted gamma (EX3)}{
+\preformatted{set.seed(111)
+TSM <- 0.5
+sdev <- 1
+m <- 100
+
+alfa <- 4 / TSM^2
+beta <- sdev / sqrt(alfa)
+shift <- m - alfa * beta
+x <- rgamma(500, shape = alfa, scale = beta) + shift}
+}
+
+\subsection{9. MM2: Gaussian copula + shifted gamma (EX4)}{
+\preformatted{set.seed(111)
+mu <- c(100, 50)
+mean1 <- 100
+mean2 <- 50
+sd1 <- 1
+sd2 <- 3
+covmat <- cbind(c(1, 1.5), c(1.5, 9))
+
+alfa1 <- 4 / 0.5^2
+beta1 <- sd1 / sqrt(alfa1)
+shift1 <- mean1 - alfa1 * beta1
+
+alfa2 <- 4 / 1^2
+beta2 <- sd2 / sqrt(alfa2)
+shift2 <- mean2 - alfa2 * beta2
+
+z <- mvrnorm(500, mu, covmat)
+u1 <- pnorm(z[,1], mean1, sd1)
+u2 <- pnorm(z[,2], mean2, sd2)
+
+x1 <- qgamma(u1, shape = alfa1, scale = beta1) + shift1
+x2 <- qgamma(u2, shape = alfa2, scale = beta2) + shift2
+
+hist(x1)
+hist(x2)
+plot(x1, x2)}
+}
+}
